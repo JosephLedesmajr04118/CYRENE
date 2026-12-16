@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Cyrene 💜</title>
+
+    <style>
+        body {
+            background: linear-gradient(
+                135deg,
+                #d8b4fe,
+                #a78bfa,
+                #7c3aed
+            );
+
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            width: 310px;
+            max-width: 85%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #8b5cf6;
+        }
+
+        p {
+            color: #777;
+        }
+
+        /* PICTURE ANIMATION */
+
+        .picture-area {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 20px;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 1s ease;
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .picture-area.open {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .picture-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BUTTONS */
+
+        button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #6d28d9;
+            transform: scale(1.05);
+        }
+
+        /* FLOATING LOVE MESSAGES */
+
+        .love-area {
+            position: relative;
+            height: 110px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .love-text {
+            position: absolute;
+            bottom: 0;
+            left: var(--x);
+            color: #d946ef;
+            font-weight: bold;
+            white-space: nowrap;
+            animation: floatUp 3s ease-in forwards;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* MESSAGE */
+
+        #message {
+            display: none;
+            color: #8b5cf6;
+            margin-top: 15px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Hello, Beautiful Cyrene! 💜</h1>
+
+        <p>I have something special for you...</p>
+
+        <!-- YOUR PICTURE -->
+
+        <div class="picture-area" id="picture">
+
+            <img
+                src="c:\Users\Joseph Jr\Downloads\CYRENE FLOWER\IMG_20231217_130219_290.jpg"
+                alt="Our Picture"
+            >
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <button onclick="openPicture()">
+            Open Our Picture 💜
+        </button>
+
+        <button onclick="closePicture()">
+            Close Picture
+        </button>
+
+        <!-- MESSAGE -->
+
+        <div id="message">
+
+            <h2>You are Special! 💗</h2>
+
+            <p>
+                I hope this little surprise
+                makes you smile today.
+                You deserve beautiful things
+                in this world! 🌸
+            </p>
+
+        </div>
+
+        <!-- FLOATING TEXT -->
+
+        <div class="love-area" id="loveArea"></div>
+
+    </div>
+
+    <script>
+
+        function openPicture() {
+
+            document.getElementById("picture")
+                .classList.add("open");
+
+            document.getElementById("message")
+                .style.display = "block";
+
+            showLoveMessages();
+
+        }
+
+        function closePicture() {
+
+            document.getElementById("picture")
+                .classList.remove("open");
+
+            document.getElementById("message")
+                .style.display = "none";
+
+            document.getElementById("loveArea")
+                .innerHTML = "";
+
+        }
+
+        function showLoveMessages() {
+
+            const loveArea =
+                document.getElementById("loveArea");
+
+            loveArea.innerHTML = "";
+
+            for (let i = 0; i < 20; i++) {
+
+                let text = document.createElement("span");
+
+                text.className = "love-text";
+
+                text.innerText = "I Love You Cyrene 💗";
+
+                text.style.setProperty(
+                    "--x",
+                    (Math.random() * 65) + "%"
+                );
+
+                text.style.setProperty(
+                    "--delay",
+                    (i * 0.18) + "s"
+                );
+
+                loveArea.appendChild(text);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
